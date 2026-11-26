@@ -140,7 +140,7 @@ const projects = [
         },
         image: "img/logo_2.0.svg",
         isLogo: true,
-        link: "https://imaginart-design.github.io/ImaginArt-Suite/"
+        link: "https://suite.imaginart-design.com/"
     },
     {
         id: "wlidi",
@@ -162,7 +162,7 @@ const projects = [
         },
         image: "img/wlidi_header_logo.png",
         isLogo: true,
-        link: "https://imaginart-design.github.io/Wlidi/"
+        link: "https://wlidi.imaginart-design.com/"
     },
     {
         id: "univers",
