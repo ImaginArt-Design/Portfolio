@@ -63,7 +63,7 @@ const translations = {
         heroTitle: "Imagin'Art",
         heroTag: "Graphiste &nbsp;·&nbsp; Concepteur d'Atelier &nbsp;·&nbsp; Développeur d'Extensions Illustrator",
         heroRole: "Graphiste &bull; Concepteur d'Atelier &bull; Développeur d'Extensions Illustrator",
-        heroDescStart: "Je conçois : ",
+        heroDescStart: "Je conçois&nbsp;: ",
         heroWords: [
             "des identités visuelles durables.",
             "des systèmes de marque complets.",
@@ -76,8 +76,8 @@ const translations = {
         stat3: "Outils d'automatisation développés",
         aboutTitle: "À Propos & Savoir-Faire",
         aboutText: "Graphiste de formation avec plus de 8 ans d’expérience, mon parcours s’est enrichi ces dernières années au cœur même d'imprimeries et d'ateliers de fabrication.",
-        aboutText2: "Ce passage sur le terrain a tout changé : en exploitant des presses numériques (Xerox...), en jaugeant les supports et en tirant des centaines d'éditions (papeterie, cartes de visite, affiches, menus, packaging), j’ai appris comment un fichier réagit concrètement une fois sorti de l'écran.",
-        aboutText3: "De la signalétique 3D (panneaux, plexiglas, forex) à la découpe et gravure laser (CO2, fibre, fabrication de cachets), je ne conçois pas de simples visuels abstraits : je prépare et optimise des tracés techniques rigoureux, prêts pour la découpe et l'usinage au millimètre près.",
+        aboutText2: "Ce passage sur le terrain a tout changé&nbsp;: en exploitant des presses numériques (Xerox...), en jaugeant les supports et en tirant des centaines d'éditions (papeterie, cartes de visite, affiches, menus, packaging), j’ai appris comment un fichier réagit concrètement une fois sorti de l'écran.",
+        aboutText3: "De la signalétique 3D (panneaux, plexiglas, forex) à la découpe et gravure laser (CO2, fibre, fabrication de cachets), je ne conçois pas de simples visuels abstraits&nbsp;: je prépare et optimise des tracés techniques rigoureux, prêts pour la découpe et l'usinage au millimètre près.",
         aboutText4: "C'est cette double culture entre exigence graphique et contraintes de production qui m'a conduit à concevoir et développer mes propres extensions d'automatisation sur Adobe Illustrator (Imagin'Art Suite).",
         scopeTitle: "Ce que je conçois",
         skill1: "Identité visuelle & logotypes sur mesure",
@@ -88,7 +88,7 @@ const translations = {
         skill6: "Calligraphie arabe moderne (Kelk)",
         skill7: "Extensions & scripts pour Adobe Illustrator",
         skill8: "Plexiglas, forex & pièces techniques",
-        storyText: "<strong>Entre une belle image à l'écran et un produit réel sorti d'atelier, il y a la rigueur du tracé.</strong> Chez Imagin'Art, chaque projet est pensé dès la première esquisse avec la conscience de la matière : le comportement de l'encre, l'épaisseur du matériau, le passage du massicot ou la fraise de la machine. Cette double culture du design et de la fabrication garantit des réalisations esthétiques, durables et fidèles au millimètre.",
+        storyText: "<strong>Entre une belle image à l'écran et un produit réel sorti d'atelier, il y a la rigueur du tracé.</strong> Chez Imagin'Art, chaque projet est pensé dès la première esquisse avec la conscience de la matière&nbsp;: le comportement de l'encre, l'épaisseur du matériau, le passage du massicot ou la fraise de la machine. Cette double culture du design et de la fabrication garantit des réalisations esthétiques, durables et fidèles au millimètre.",
         skillsTitle: "Logiciels & Outils",
         aiMention: "Flux de travail accéléré par mes propres outils d'ingénierie vectorielle.",
         projectsTitle: "Réalisations & Projets",
@@ -99,7 +99,7 @@ const translations = {
         contactMessagePlaceholder: "Décrivez votre projet, vos besoins en design ou en fabrication...",
         contactBtn: "Envoyer via WhatsApp",
         googleReviewTitle: "Avis Clients Google Certifiés (5.0 ★)",
-        googleReviewText: "Vous avez un projet en tête ou nous avons déjà collaboré ? Découvrez les retours d'expérience ou laissez votre avis.",
+        googleReviewText: "Vous avez un projet en tête ou nous avons déjà collaboré&nbsp;? Découvrez les retours d'expérience ou laissez votre avis.",
         googleReviewBtn: "Laisser un avis sur Google",
         footerGoogleReview: "Avis Clients Google (5.0 ★)",
         footerText: "© 2026 Imagin'Art — Tous droits réservés. Développé par Laabidi Abdelghani."
@@ -172,9 +172,9 @@ const projects = [
             ar: "مصبنة يونيفرس (Univers)"
         },
         category: {
-            fr: "Refonte Signalétique & Habillage Visuel",
-            en: "Signage & Visual Identity Redesign",
-            ar: "تجديد اللوحات الإشهارية والهوية البصرية"
+            fr: "Refonte Signalétique & Habillage Visuel (Réalisation Maxwell Design)",
+            en: "Signage & Visual Identity Redesign (Maxwell Design Project)",
+            ar: "تجديد اللوحات الإشهارية والهوية البصرية (إنجاز Maxwell Design)"
         },
         badge: {
             fr: "11 Vues",
@@ -270,6 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentLang = 'fr';
     let activeProject = null;
     let currentSlideIndex = 0;
+    let lastFocusedEl = null;
 
     function setLanguage(lang) {
         currentLang = lang;
@@ -342,8 +343,11 @@ document.addEventListener('DOMContentLoaded', () => {
             projects.forEach((project, idx) => {
                 const item = document.createElement('div');
                 item.className = 'project-card glass-card';
-                
+                item.setAttribute('tabindex', '0');
+                item.setAttribute('role', 'button');
+
                 const titleText = typeof project.title === 'object' ? (project.title[lang] || project.title.fr) : project.title;
+                item.setAttribute('aria-label', titleText);
                 const catText = typeof project.category === 'object' ? (project.category[lang] || project.category.fr) : project.category;
                 const badgeText = project.badge ? (typeof project.badge === 'object' ? (project.badge[lang] || project.badge.fr) : project.badge) : '';
                 const btnText = project.btnText ? (typeof project.btnText === 'object' ? (project.btnText[lang] || project.btnText.fr) : project.btnText) : (project.link ? 'Voir la page &rarr;' : 'Explorer &rarr;');
@@ -356,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <span>${badgeText}</span>
                             </div>
                         ` : ''}
-                        <img src="${project.image}" alt="${titleText}" class="${project.isLogo ? 'img-contain' : ''}" loading="lazy">
+                        <img src="${project.image}" alt="${titleText}" class="${project.isLogo ? 'img-contain' : ''}" loading="lazy" decoding="async">
                     </div>
                     <div class="project-card-body">
                         <div>
@@ -369,12 +373,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 `;
 
-                item.addEventListener('click', (e) => {
+                const triggerProject = (e) => {
                     e.preventDefault();
                     if (project.link) {
-                        window.open(project.link, '_blank');
+                        window.open(project.link, '_blank', 'noopener,noreferrer');
                     } else if (project.gallery && project.gallery.length > 0) {
                         openLightbox(project);
+                    }
+                };
+                item.addEventListener('click', triggerProject);
+                item.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        triggerProject(e);
                     }
                 });
 
@@ -386,6 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ═══ Lightbox Carousel Engine ═══
     function openLightbox(project) {
         if (!lightboxModal || !project || !project.gallery || !project.gallery.length) return;
+        lastFocusedEl = document.activeElement;
         activeProject = project;
         currentSlideIndex = 0;
 
@@ -399,9 +410,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lightboxThumbs) {
             lightboxThumbs.innerHTML = '';
             project.gallery.forEach((src, idx) => {
-                const thumb = document.createElement('div');
+                const thumb = document.createElement('button');
+                thumb.type = 'button';
                 thumb.className = `lightbox-thumb ${idx === 0 ? 'active' : ''}`;
-                thumb.innerHTML = `<img src="${src}" alt="Vue ${idx + 1}" loading="lazy">`;
+                thumb.setAttribute('aria-label', `Vue ${idx + 1}`);
+                thumb.innerHTML = `<img src="${src}" alt="Vue ${idx + 1}" loading="lazy" decoding="async">`;
                 thumb.addEventListener('click', () => {
                     goToSlide(idx);
                 });
@@ -413,6 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lightboxModal.classList.add('active');
         lightboxModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        if (lightboxClose) setTimeout(() => lightboxClose.focus(), 50);
     }
 
     function closeLightboxModal() {
@@ -421,6 +435,10 @@ document.addEventListener('DOMContentLoaded', () => {
         lightboxModal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
         activeProject = null;
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+            lastFocusedEl.focus();
+            lastFocusedEl = null;
+        }
     }
 
     function updateSlide() {
@@ -600,37 +618,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Mobile menu
     if (hamburger && navLinks) {
+        const closeMobileNav = () => {
+            navLinks.classList.remove('active');
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            navbar.classList.remove('nav-hidden');
+        };
         hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            hamburger.classList.toggle('active');
+            const isOpen = navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
         });
         document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                hamburger.classList.remove('active');
-                navbar.classList.remove('nav-hidden');
-            });
+            link.addEventListener('click', closeMobileNav);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                closeMobileNav();
+                hamburger.focus();
+            }
         });
     }
 
-    // Scroll reveal
+    // Scroll reveal (désactivé si prefers-reduced-motion)
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const revealElements = document.querySelectorAll('.glass-card, .section-title');
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    revealElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(40px)';
-        revealObserver.observe(el);
-    });
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            revealObserver.observe(el);
+        });
+    }
 
     // Form — WhatsApp
     const form = document.getElementById('contact-form');
@@ -670,14 +700,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Mouse glow
-    document.addEventListener('mousemove', e => {
-        document.querySelectorAll('.glass-card').forEach(card => {
+    // Mouse glow (uniquement sur appareils avec curseur, O(1) sur la carte survolée)
+    if (window.matchMedia('(hover: hover)').matches && !reduceMotion) {
+        document.addEventListener('mousemove', e => {
+            const card = e.target.closest('.glass-card');
+            if (!card) return;
             const rect = card.getBoundingClientRect();
             card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
             card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-        });
-    });
+        }, { passive: true });
+    }
 
 
 
