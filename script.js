@@ -40,6 +40,9 @@ const translations = {
         skillsTitle: "Software & Tools",
         aiMention: "Workflows accelerated by custom vector engineering tools.",
         projectsTitle: "Projects & Work",
+        filterAll: "All (4)",
+        filterDesign: "Design & Signage (2)",
+        filterTools: "Tools & Software (2)",
         projectsPlaceholder: "Gallery in progress",
         projectsPlaceholderSub: "Flagship projects — print, fabrication, identities & tools — coming soon.",
         contactTitle: "Let's Talk About Your Project",
@@ -92,6 +95,9 @@ const translations = {
         skillsTitle: "Logiciels & Outils",
         aiMention: "Flux de travail accéléré par mes propres outils d'ingénierie vectorielle.",
         projectsTitle: "Réalisations & Projets",
+        filterAll: "Tous (4)",
+        filterDesign: "Design & Signalétique (2)",
+        filterTools: "Outils & Logiciels (2)",
         projectsPlaceholder: "Galerie en cours de constitution",
         projectsPlaceholderSub: "Les réalisations phares — print, fabrication, identités & outils — arrivent bientôt.",
         contactTitle: "Discutons de votre projet",
@@ -114,7 +120,7 @@ const softwares = [
     { name: "CorelDraw", icon: "img/softwares/coreldraw.svg", alt: "CorelDRAW" },
     { name: "Affinity Designer", icon: "img/softwares/affinity.svg", alt: "Affinity Designer" },
     { name: "Inkscape", icon: "img/softwares/inkscape.svg", alt: "Inkscape" },
-    { name: "Kelk", icon: "img/softwares/kelk.svg", alt: "Kelk Calligraphie", subtitle: { fr: "Calligraphie", en: "Calligraphy" } },
+    { name: "Kelk", icon: "img/softwares/kelk.webp", alt: "Kelk Calligraphie", subtitle: { fr: "Calligraphie", en: "Calligraphy" } },
     { name: "Dev & Scripting", icon: "img/softwares/javascript.svg", alt: "Dev & Scripting", subtitle: { fr: "JS / CEP / JSX", en: "JS / CEP / JSX" } }
 ];
 
@@ -122,6 +128,7 @@ const softwares = [
 const projects = [
     {
         id: "suite",
+        categoryKey: "tools",
         title: {
             fr: "Imagin'Art Suite V4.0",
             en: "Imagin'Art Suite V4.0"
@@ -144,6 +151,7 @@ const projects = [
     },
     {
         id: "wlidi",
+        categoryKey: "tools",
         title: {
             fr: "Wlidi (وليدي) V1.0",
             en: "Wlidi (وليدي) V1.0"
@@ -160,12 +168,13 @@ const projects = [
             fr: "Visiter le site &rarr;",
             en: "Visit website &rarr;"
         },
-        image: "img/wlidi_header_logo.png",
+        image: "img/wlidi_header_logo.webp",
         isLogo: true,
         link: "https://wlidi.imaginart-design.com/"
     },
     {
         id: "univers",
+        categoryKey: "design",
         title: {
             fr: "Blanchisserie Univers",
             en: "Univers Laundry",
@@ -204,6 +213,7 @@ const projects = [
     },
     {
         id: "logofolio",
+        categoryKey: "design",
         title: {
             fr: "Logofolio — Sélection de Logos",
             en: "Logofolio — Curated Logo Collection",
@@ -250,6 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const htmlLang = document.documentElement;
     const langButtons = document.querySelectorAll('.lang-switcher button');
     const skillsGrid = document.getElementById('skills-grid');
+    const projectsFilters = document.getElementById('project-filters');
     const projectsGrid = document.getElementById('projects-grid');
     const navbar = document.getElementById('navbar');
     const hamburger = document.querySelector('.hamburger');
@@ -268,6 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lightboxThumbs = document.getElementById('lightbox-thumbs');
 
     let currentLang = 'fr';
+    let currentProjectFilter = 'all';
     let activeProject = null;
     let currentSlideIndex = 0;
     let lastFocusedEl = null;
@@ -302,7 +314,8 @@ document.addEventListener('DOMContentLoaded', () => {
         slideIndex = 0;
         startSlideUp(lang);
 
-        // Re-render projects on lang change
+        // Re-render filters & projects on lang change
+        renderProjectFilters(lang);
         renderProjects(lang);
     }
 
@@ -333,16 +346,55 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Project Filters (View Transitions API + progressive fallback)
+    function renderProjectFilters(lang) {
+        if (!projectsFilters) return;
+        const t = translations[lang] || translations.fr;
+        const filterDefs = [
+            { id: 'all', label: t.filterAll },
+            { id: 'design', label: t.filterDesign },
+            { id: 'tools', label: t.filterTools }
+        ];
+        projectsFilters.innerHTML = '';
+        filterDefs.forEach(f => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `project-filter-btn ${currentProjectFilter === f.id ? 'active' : ''}`;
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', currentProjectFilter === f.id ? 'true' : 'false');
+            btn.textContent = f.label;
+            btn.addEventListener('click', () => {
+                if (currentProjectFilter === f.id) return;
+                currentProjectFilter = f.id;
+                const applyUpdate = () => {
+                    renderProjectFilters(currentLang);
+                    renderProjects(currentLang);
+                };
+                if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    document.startViewTransition(applyUpdate);
+                } else {
+                    applyUpdate();
+                }
+            });
+            projectsFilters.appendChild(btn);
+        });
+    }
+
     // Populate Projects Grid
     function renderProjects(lang) {
         if (!projectsGrid) return;
         projectsGrid.innerHTML = '';
-        if (projects.length === 0) {
+        const visibleProjects = currentProjectFilter === 'all'
+            ? projects
+            : projects.filter(p => p.categoryKey === currentProjectFilter);
+
+        if (visibleProjects.length === 0) {
             renderProjectsPlaceholder(lang);
         } else {
-            projects.forEach((project, idx) => {
+            visibleProjects.forEach((project) => {
                 const item = document.createElement('div');
                 item.className = 'project-card glass-card';
+                item.style.viewTransitionName = `proj-${project.id}`;
                 item.setAttribute('tabindex', '0');
                 item.setAttribute('role', 'button');
 
